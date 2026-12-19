@@ -92,14 +92,6 @@ export function BuyersHero() {
           <span className="font-serif font-medium italic text-[#7c3aed]">
             {headline.highlight}
           </span>
-          {/* <Image
-            src="/assets/hero/salary.gif"
-            alt=""
-            width={48}
-            height={48}
-            className="inline-block align-middle -rotate-15 mx-1 h-[28px] w-auto sm:h-[36px] md:h-[74px]"
-            aria-hidden
-          /> */}
           {headline.after}
         </h1>
 

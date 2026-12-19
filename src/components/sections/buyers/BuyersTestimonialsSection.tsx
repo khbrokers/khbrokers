@@ -23,13 +23,13 @@ function ThumbnailBlock({
 }) {
   return (
     <div
-      className="group relative aspect-[4/5] h-[320px] min-h-[320px] min-w-[256px] w-[256px] shrink-0 overflow-hidden rounded-xl sm:h-[545px] sm:min-h-[545px] sm:min-w-0 sm:w-full sm:rounded-2xl"
+       id="testimonials" className="scroll-mt-[180px] group relative aspect-[4/5] h-[320px] min-h-[320px] min-w-[256px] w-[256px] shrink-0 overflow-hidden rounded-xl sm:h-[545px] sm:min-h-[545px] sm:min-w-0 sm:w-full sm:rounded-2xl"
       style={{
         background:
           "linear-gradient(135deg, rgba(163, 106, 246, 0.15) 0%, rgba(163, 106, 246, 0.05) 100%)",
         border: "1px solid rgba(195, 153, 248, 0.5)",
       }}
-    >
+  >
       <Image
         src={thumbnail}
         alt="Testimonial video thumbnail"

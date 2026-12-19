@@ -20,6 +20,11 @@ import {
   FaCheck,
   FaTag,
 } from "react-icons/fa";
+declare global {
+  interface Window {
+    dataLayer: Record<string, unknown>[];
+  }
+}
 
 const PRIMARY = "#A363F4";
 const VIDEO_PLAYBACK_RATE = 0.5;
@@ -126,39 +131,77 @@ export function InvestHero({ statsBelowForm = false }: { statsBelowForm?: boolea
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleFormSubmit = async () => {
-    if (!formData.name.trim() || !formData.phone.trim() || !formData.email.trim() || !formData.budget) return;
-    setSubmitting(true);
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const referrer = document.referrer || "";
-      const isGoogleOrganic = /google\./i.test(referrer) && !params.get("gclid");
+  // const handleFormSubmit = async () => {
+  //   if (!formData.name.trim() || !formData.phone.trim() || !formData.email.trim() || !formData.budget) return;
+  //   setSubmitting(true);
+  //   try {
+  //     const params = new URLSearchParams(window.location.search);
+  //     const referrer = document.referrer || "";
+  //     const isGoogleOrganic = /google\./i.test(referrer) && !params.get("gclid");
 
-      await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: formData.email,
-          name: formData.name,
-          phone: formData.phone,
-          budget: formData.budget,
-          signup_page: window.location.pathname === "/invest-2" ? "Invest 2 - Khbrokers" : "Invest - Khbrokers",
-          utm_source: params.get("utm_source") || (isGoogleOrganic ? "google" : "direct"),
-          utm_medium: params.get("utm_medium") || (isGoogleOrganic ? "organic" : "none"),
-          utm_campaign: params.get("utm_campaign") || "",
-          utm_content: params.get("utm_content") || "",
-          utm_term: params.get("utm_term") || "",
-          gclid: params.get("gclid") || "",
-          utm_adgroup: params.get("utm_adgroup") || "",
-          utm_device: params.get("utm_device") || "",
-          utm_loc_physical: params.get("utm_loc_physical") || "",
-        }),
-      });
-    } catch (err) {
-      console.error("Mailchimp subscribe failed:", err);
-    }
-    router.push(downloadButton.href);
-  };
+  //     await fetch("/api/subscribe", {
+  //       method: "POST",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify({
+  //         email: formData.email,
+  //         name: formData.name,
+  //         phone: formData.phone,
+  //         budget: formData.budget,
+  //         signup_page: window.location.pathname === "/invest-2" ? "Invest 2 - Khbrokers" : "Invest - Khbrokers",
+  //         utm_source: params.get("utm_source") || (isGoogleOrganic ? "google" : "direct"),
+  //         utm_medium: params.get("utm_medium") || (isGoogleOrganic ? "organic" : "none"),
+  //         utm_campaign: params.get("utm_campaign") || "",
+  //         utm_content: params.get("utm_content") || "",
+  //         utm_term: params.get("utm_term") || "",
+  //         gclid: params.get("gclid") || "",
+  //         utm_adgroup: params.get("utm_adgroup") || "",
+  //         utm_device: params.get("utm_device") || "",
+  //         utm_loc_physical: params.get("utm_loc_physical") || "",
+  //       }),
+  //     });
+  //   } catch (err) {
+  //     console.error("Mailchimp subscribe failed:", err);
+  //   }
+  //   router.push(downloadButton.href);
+  // };
+
+  const handleFormSubmit = async () => {
+  if (!formData.name.trim() || !formData.phone.trim() || !formData.email.trim() || !formData.budget) return;
+  setSubmitting(true);
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const referrer = document.referrer || "";
+    const isGoogleOrganic = /google\./i.test(referrer) && !params.get("gclid");
+
+    await fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: formData.email,
+        name: formData.name,
+        phone: formData.phone,
+        budget: formData.budget,
+        signup_page: window.location.pathname === "/invest-2" ? "Invest 2 - Khbrokers" : "Invest - Khbrokers",
+        utm_source: params.get("utm_source") || (isGoogleOrganic ? "google" : "direct"),
+        utm_medium: params.get("utm_medium") || (isGoogleOrganic ? "organic" : "none"),
+        utm_campaign: params.get("utm_campaign") || "",
+        utm_content: params.get("utm_content") || "",
+        utm_term: params.get("utm_term") || "",
+        gclid: params.get("gclid") || "",
+        utm_adgroup: params.get("utm_adgroup") || "",
+        utm_device: params.get("utm_device") || "",
+        utm_loc_physical: params.get("utm_loc_physical") || "",
+      }),
+    });
+
+// ✅ Fire GTM event
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "lead_form_submitted", form_location: "invest_hero" });
+  } catch (err) {
+    console.error("Mailchimp subscribe failed:", err);
+  }
+  router.push(downloadButton.href);
+};
 
   useEffect(() => {
     const video = videoRef.current;
@@ -168,7 +211,7 @@ export function InvestHero({ statsBelowForm = false }: { statsBelowForm?: boolea
   }, []);
 
   return (
-    <section className="relative min-h-[110vh] overflow-hidden sm:min-h-[125vh]">
+    <section className="relative min-h-[110vh] overflow-hidden sm:min-h-[125vh]" id="invest-form">
       <video
         ref={videoRef}
         src="/assets/hero/hero_animatedb.mp4"
@@ -402,7 +445,9 @@ export function InvestHero({ statsBelowForm = false }: { statsBelowForm?: boolea
           rootMargin="0px 0px 0px 0px"
           threshold={0.15}
         >
-          <BuyersVideoSection playLabel="Know more" />
+          <div id="video" style={{ scrollMarginTop: "180px" }}>
+            <BuyersVideoSection playLabel="Know more" />
+          </div>
         </AnimateOnView>
       </AnimateOnView>
     </section>

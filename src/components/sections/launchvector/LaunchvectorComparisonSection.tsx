@@ -85,7 +85,7 @@ export function LaunchvectorComparisonSection() {
     launchvectorComparisonConfig;
 
   return (
-    <section className="bg-[#F5EEFD] px-4 py-12 sm:py-16 md:py-24">
+    <section className="bg-[#F5EEFD] px-4 py-12 sm:py-16 md:py-24" id="difference">
       <div className="mx-auto max-w-[1440px] sm:px-2 md:px-10 lg:px-20">
         <AnimateOnView
           animation="fade-up-slow"

@@ -126,3 +126,39 @@ input[type="range"].deals-slider::-moz-range-thumb {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+@layer utilities {
+  .deals-slider {
+    pointer-events: none;
+  }
+
+  .deals-slider::-webkit-slider-thumb {
+    pointer-events: all;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #a36af6;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px rgba(163, 106, 246, 0.4);
+  }
+
+  .deals-slider::-moz-range-thumb {
+    pointer-events: all;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #a36af6;
+    cursor: pointer;
+    border: 2px solid white;
+  }
+
+  .deals-slider::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+
+  .deals-slider::-moz-range-track {
+    background: transparent;
+  }
+}

@@ -10,7 +10,7 @@ export function LaunchvectorFaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="bg-white px-4 py-12 sm:py-16 md:py-24">
+    <section className="bg-white px-4 py-12 sm:py-16 md:py-24" id="faqs">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-[40px] lg:px-[80px]">
         <div className="grid gap-8 sm:gap-12 md:grid-cols-[0.35fr_0.65fr] md:gap-[40px] lg:grid-cols-[466px_1fr]">
           {/* Left */}

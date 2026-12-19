@@ -14,7 +14,6 @@ export default function InvestPage() {
     <main className="min-h-screen bg-[#F5EEFD]">
       <InvestHero statsBelowForm />
       <InvestBenefitsSection />
-      <InvestBookCallSection />
       <InvestFaqSection />
     </main>
   );

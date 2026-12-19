@@ -10,7 +10,7 @@ export function InvestBenefitsSection() {
   const { heading, cards, cta } = investBenefitsConfig;
 
   return (
-    <section className="px-4 py-16 sm:py-20 md:py-24">
+    <section className="px-4 py-16 sm:py-20 md:py-24" id="whyus">
       <div className="mx-auto max-w-6xl">
         <AnimateOnView
           animation="stagger-slow"

@@ -17,19 +17,41 @@ export async function POST(req: NextRequest) {
       password,
     });
 
+    // if (error) {
+    //   // Supabase returns "Email not confirmed" when the user hasn't verified
+    //   if (error.message === "Email not confirmed") {
+    //     return NextResponse.json(
+    //       { error: "Please verify your email before signing in. Check your inbox for a verification code." },
+    //       { status: 403 }
+    //     );
+    //   }
+    //   return NextResponse.json(
+    //     { error: "Invalid email or password" },
+    //     { status: 401 }
+    //   );
+    // }
     if (error) {
-      // Supabase returns "Email not confirmed" when the user hasn't verified
-      if (error.message === "Email not confirmed") {
-        return NextResponse.json(
-          { error: "Please verify your email before signing in. Check your inbox for a verification code." },
-          { status: 403 }
-        );
-      }
-      return NextResponse.json(
-        { error: "Invalid email or password" },
-        { status: 401 }
-      );
-    }
+  if (error.message === "Email not confirmed") {
+    // Resend confirmation code automatically
+    await getSupabase().auth.resend({
+      type: "signup",
+      email,
+    });
+
+    return NextResponse.json(
+      {
+        error: "Email not verified",
+        code: "EMAIL_NOT_CONFIRMED",
+        redirectTo: `/signup/confirm-email?email=${encodeURIComponent(email)}`,
+      },
+      { status: 403 }
+    );
+  }
+  return NextResponse.json(
+    { error: "Invalid email or password" },
+    { status: 401 }
+  );
+}
 
     // Fetch profile data
     const { data: profile } = await getSupabase()
@@ -51,7 +73,7 @@ export async function POST(req: NextRequest) {
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60, // 1 hour
+      maxAge: 60 * 60 * 24 * 7,
     });
 
     response.cookies.set("refresh_token", data.session.refresh_token, {
@@ -59,7 +81,7 @@ export async function POST(req: NextRequest) {
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      maxAge: 60 * 60 * 24 * 7, 
     });
 
     return response;

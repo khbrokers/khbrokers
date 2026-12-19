@@ -12,6 +12,7 @@ import { BuyersFaqSection } from "@/components/sections/buyers/BuyersFaqSection"
 import { BuyersCtaSection } from "@/components/sections/buyers/BuyersCtaSection";
 import { BuyersNeverSection } from "@/components/sections/buyers/BuyersNeverSection";
 import { BuyersDifferenceSection } from "@/components/sections/buyers/BuyersDifferenceSection";
+import { RecoveryRedirect } from "@/components/auth/RecoveryRedirect";
 
 export const metadata = {
   title: "KH Brokers | Acquire & Sell Vetted Shopify E-commerce Brands",
@@ -21,6 +22,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#F5EEFD]">
+      <RecoveryRedirect />
       <BuyersHero />
       <BuyersTypewriterSection />
       <BuyersBrokenSection />

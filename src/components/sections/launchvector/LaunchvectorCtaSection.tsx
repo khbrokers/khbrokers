@@ -27,58 +27,135 @@ export function LaunchvectorCtaSection() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
 
+  // const handleSubmit = async () => {
+  //   if (!email.trim()) {
+  //     setStatus("error");
+  //     setMessage("Email is required");
+  //     return;
+  //   }
+
+  //   setStatus("loading");
+  //   setMessage("");
+
+  //   try {
+  //     const params = new URLSearchParams(window.location.search);
+  //     const res = await fetch("/api/subscribe", {
+  //       method: "POST",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify({
+  //         email,
+  //         name: name || undefined,
+  //         phone: phone || undefined,
+  //         budget: budget !== BUDGET_OPTIONS[0] ? budget : undefined,
+  //         signup_page: "LaunchVector CTA - KH Brokers",
+  //         utm_source: params.get("utm_source") || "direct",
+  //         utm_medium: params.get("utm_medium") || "none",
+  //         utm_campaign: params.get("utm_campaign") || "",
+  //         utm_content: params.get("utm_content") || "",
+  //         utm_term: params.get("utm_term") || "",
+  //         gclid: params.get("gclid") || "",
+  //         utm_adgroup: params.get("utm_adgroup") || "",
+  //         utm_device: params.get("utm_device") || "",
+  //         utm_loc_physical: params.get("utm_loc_physical") || "",
+  //       }),
+  //     });
+
+  //     const data = await res.json();
+
+  //     if (!res.ok) {
+  //       setStatus("error");
+  //       setMessage(data.error || "Something went wrong. Please try again.");
+  //       return;
+  //     }
+
+  //     setStatus("success");
+  //     setMessage(
+  //       data.alreadyExists
+  //         ? "You're already on our list! Redirecting..."
+  //         : "You're in! Redirecting..."
+  //     );
+  //     setName("");
+  //     setPhone("");
+  //     setEmail("");
+  //     setBudget(BUDGET_OPTIONS[0]);
+
+  //     setTimeout(() => router.push("/signup"), 1500);
+  //   } catch {
+  //     setStatus("error");
+  //     setMessage("Network error. Please try again.");
+  //   }
+  // };
+
   const handleSubmit = async () => {
-    if (!email.trim()) {
+  if (!email.trim()) {
+    setStatus("error");
+    setMessage("Email is required");
+    return;
+  }
+
+  setStatus("loading");
+  setMessage("");
+
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const res = await fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email,
+        name: name || undefined,
+        phone: phone || undefined,
+        budget: budget !== BUDGET_OPTIONS[0] ? budget : undefined,
+        signup_page: "LaunchVector CTA - KH Brokers",
+        utm_source: params.get("utm_source") || "direct",
+        utm_medium: params.get("utm_medium") || "none",
+        utm_campaign: params.get("utm_campaign") || "",
+        utm_content: params.get("utm_content") || "",
+        utm_term: params.get("utm_term") || "",
+        gclid: params.get("gclid") || "",
+        utm_adgroup: params.get("utm_adgroup") || "",
+        utm_device: params.get("utm_device") || "",
+        utm_loc_physical: params.get("utm_loc_physical") || "",
+      }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
       setStatus("error");
-      setMessage("Email is required");
+      setMessage(data.error || "Something went wrong. Please try again.");
       return;
     }
 
-    setStatus("loading");
-    setMessage("");
+    setStatus("success");
+    setMessage(
+      data.alreadyExists
+        ? "You're already on our list! Redirecting..."
+        : "You're in! Redirecting..."
+    );
 
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const res = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          name: name || undefined,
-          phone: phone || undefined,
-          budget: budget !== BUDGET_OPTIONS[0] ? budget : undefined,
-          signup_page: "LaunchVector CTA - KH Brokers",
-          utm_source: params.get("utm_source") || "direct",
-          utm_medium: params.get("utm_medium") || "none",
-          utm_campaign: params.get("utm_campaign") || "",
-        }),
-      });
+   setStatus("success");
+    setMessage(
+      data.alreadyExists
+        ? "You're already on our list! Redirecting..."
+        : "You're in! Redirecting..."
+    );
 
-      const data = await res.json();
+    // ✅ Fire GTM event only after successful submission
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "lead_form_submitted", form_location: "launchvector_cta" });
 
-      if (!res.ok) {
-        setStatus("error");
-        setMessage(data.error || "Something went wrong. Please try again.");
-        return;
-      }
+    setName("");
+    setPhone("");
+    setEmail("");
+    setBudget(BUDGET_OPTIONS[0]);
 
-      setStatus("success");
-      setMessage(
-        data.alreadyExists
-          ? "You're already on our list! Redirecting..."
-          : "You're in! Redirecting..."
-      );
-      setName("");
-      setPhone("");
-      setEmail("");
-      setBudget(BUDGET_OPTIONS[0]);
-
-      setTimeout(() => router.push("/signup"), 1500);
-    } catch {
-      setStatus("error");
-      setMessage("Network error. Please try again.");
-    }
-  };
+    setTimeout(() => router.push("/signup"), 1500);
+  } catch {
+    setStatus("error");
+    setMessage("Network error. Please try again.");
+  }
+};
 
   const iconMap: Record<string, React.ReactNode> = {
     user: <FiUser className="h-5 w-5 text-[#a363f4]" />,

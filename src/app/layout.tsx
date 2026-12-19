@@ -8,6 +8,7 @@ import { ConditionalHeader } from "@/components/layout/ConditionalHeader";
 import { ConditionalFooter } from "@/components/layout/ConditionalFooter";
 import { WelcomeModal } from "@/components/modals/WelcomeModal";
 import { ScrollToHashHandler } from "@/components/ui/ScrollToHashLink";
+import { AuthRefreshProvider } from "@/components/AuthRefreshProvider";
 import "./globals.css";
 import "./animations.css";
 
@@ -109,6 +110,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         <ThemeTracker />
+        <AuthRefreshProvider />
         <ScrollToHashHandler />
         <Suspense fallback={null}>
           <ConditionalHeader />

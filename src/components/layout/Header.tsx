@@ -9,18 +9,92 @@ import { navConfig, ctaConfig } from "@/config/nav.config";
 import {
   marketplaceNavConfig,
   marketplaceCtaConfig,
+  investNavConfig,
+  launchNavConfig
 } from "@/config/marketplace.config";
 import { siteConfig } from "@/config/site.config";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 
-const marketplacePaths = ["/", "/buyers", "/sellers", "/value-my-store", "/deals", "/invest", "/invest-success", "/terms", "/privacy", "/launchvector"];
+/* ---------------- CONSTANTS ---------------- */
+
+const marketplacePaths = [
+  "/",
+  "/buyers",
+  "/sellers",
+  "/value-my-store",
+  "/deals",
+  "/invest",
+  "/invest-success",
+  "/terms",
+  "/privacy",
+  "/launchvector",
+  "/contact",
+];
+
+const APPLY_BUTTON_BASE =
+  "rounded-full border-2 font-medium text-white shadow-[inset_0_4px_14px_white] transition-colors";
+
+const APPLY_BUTTON_SIZES_HERO = "px-3 py-2 text-xs md:px-5 md:py-2.5 md:text-sm";
+
+const MARKETPLACE_THEMES = {
+  sellers: {
+    logo: "/assets/brand_assets/logo_sellers.png",
+    activeBg: "rgba(0, 150, 95, 0.15)",
+    activeText: "#007a4d",
+    applyButton: {
+      desktopClassName: cn(
+        "hidden md:block",
+        APPLY_BUTTON_BASE,
+        APPLY_BUTTON_SIZES_HERO,
+        "hover:opacity-90"
+      ),
+      mobileClassName: cn(
+        "flex-1 min-w-0 text-center",
+        APPLY_BUTTON_BASE,
+        APPLY_BUTTON_SIZES_HERO,
+        "hover:opacity-90"
+      ),
+      style: {
+        borderColor: "rgba(0, 150, 95, 0.4)",
+        backgroundColor: "#00965F",
+      },
+    },
+  },
+  buyers: {
+    logo: "/assets/brand_assets/logo.png",
+    activeBg: "rgba(163, 106, 246, 0.15)",
+    activeText: "#6824BF",
+    applyButton: {
+      desktopClassName: cn(
+        "hidden md:block",
+        APPLY_BUTTON_BASE,
+        "px-3 py-2 text-xs md:px-5 md:py-2.5 md:text-sm",
+        "hover:!bg-[#6d28d9]"
+      ),
+      mobileClassName: cn(
+        "flex-1 min-w-0 text-center",
+        APPLY_BUTTON_BASE,
+        APPLY_BUTTON_SIZES_HERO,
+        "hover:!bg-[#6d28d9]"
+      ),
+      style: {
+        borderColor: "rgba(247, 239, 255, 0.5)",
+        backgroundColor: "#a36af6",
+      },
+    },
+  },
+} as const;
+
+/* ---------------- TYPES ---------------- */
 
 interface AuthUser {
   id: string;
   email: string;
   name: string | null;
 }
+
+/* ---------------- AUTH HOOK ---------------- */
 
 function useAuth() {
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -37,14 +111,23 @@ function useAuth() {
   return { user, loading };
 }
 
-function UserMenu({ user, themeKey }: { user: AuthUser; themeKey: "buyers" | "sellers" }) {
+/* ---------------- USER MENU ---------------- */
+
+function UserMenu({
+  user,
+  themeKey,
+}: {
+  user: AuthUser;
+  themeKey: "buyers" | "sellers";
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node))
+        setOpen(false);
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -81,8 +164,10 @@ function UserMenu({ user, themeKey }: { user: AuthUser; themeKey: "buyers" | "se
       {open && (
         <div className="absolute right-0 top-full z-50 mt-2 min-w-[180px] rounded-xl border border-zinc-200/80 bg-white p-1.5 shadow-xl">
           <div className="border-b border-zinc-100 px-3 py-2.5">
-            <p className="text-sm font-medium text-zinc-900 truncate">{user.name || "User"}</p>
-            <p className="text-xs text-zinc-500 truncate">{user.email}</p>
+            <p className="truncate text-sm font-medium text-zinc-900">
+              {user.name || "User"}
+            </p>
+            <p className="truncate text-xs text-zinc-500">{user.email}</p>
           </div>
           <button
             type="button"
@@ -97,42 +182,75 @@ function UserMenu({ user, themeKey }: { user: AuthUser; themeKey: "buyers" | "se
   );
 }
 
+/* ---------------- HAMBURGER ICON ---------------- */
+
+function HamburgerIcon({ open }: { open: boolean }) {
+  return (
+    <div className="flex h-4 w-4 flex-col justify-center gap-0.5" aria-hidden>
+      <span
+        className={cn(
+          "h-0.5 w-full rounded-full bg-zinc-900 transition-all duration-200",
+          open && "translate-y-1 rotate-45"
+        )}
+      />
+      <span
+        className={cn(
+          "h-0.5 w-full rounded-full bg-zinc-900 transition-all duration-200",
+          open && "opacity-0"
+        )}
+      />
+      <span
+        className={cn(
+          "h-0.5 w-full rounded-full bg-zinc-900 transition-all duration-200",
+          open && "-translate-y-1 -rotate-45"
+        )}
+      />
+    </div>
+  );
+}
+
+/* ---------------- HEADER (ENTRY POINT) ---------------- */
+
 export function Header() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const isMarketplace = marketplacePaths.some((p) => p === "/" ? pathname === "/" : pathname.startsWith(p));
+
+  const isMarketplace = marketplacePaths.some((p) =>
+    p === "/" ? pathname === "/" : pathname.startsWith(p)
+  );
 
   if (isMarketplace) {
-    const activePath = pathname === "/" || pathname.startsWith("/buyers")
-      ? ("/buyers" as const)
-      : pathname.startsWith("/sellers")
-      ? ("/sellers" as const)
-      : pathname.startsWith("/value-my-store")
+    const activePath =
+      pathname === "/" || pathname.startsWith("/buyers")
+        ? ("/buyers" as const)
+        : pathname.startsWith("/sellers")
+        ? ("/sellers" as const)
+        : pathname.startsWith("/value-my-store")
         ? ("/value-my-store" as const)
         : pathname.startsWith("/deals")
-          ? ("/deals" as const)
-          : pathname.startsWith("/invest-success")
-            ? ("/invest" as const)
-            : pathname.startsWith("/invest")
-              ? ("/invest" as const)
-            : pathname.startsWith("/terms")
-              ? ("/terms" as const)
-              : pathname.startsWith("/privacy")
-                ? ("/privacy" as const)
-                : pathname.startsWith("/launchvector")
-                  ? ("/buyers" as const)
-                  : ("/buyers" as const);
+        ? ("/deals" as const)
+        : pathname.startsWith("/invest-success")
+        ? ("/invest" as const)
+        : pathname.startsWith("/invest")
+        ? ("/invest" as const)
+        : pathname.startsWith("/terms")
+        ? ("/terms" as const)
+        : pathname.startsWith("/privacy")
+        ? ("/privacy" as const)
+        : ("/buyers" as const);
+
     const paramTheme = searchParams.get("theme");
     const legalTheme =
       activePath === "/terms" || activePath === "/privacy"
         ? paramTheme === "sellers"
           ? "sellers"
           : paramTheme === "buyers"
-            ? "buyers"
-            : typeof window !== "undefined"
-              ? getStoredLegalTheme()
-              : "buyers"
+          ? "buyers"
+          : typeof window !== "undefined"
+          ? getStoredLegalTheme()
+          : "buyers"
         : null;
+
     return (
       <MarketplaceHeaderContent
         activePath={activePath}
@@ -144,12 +262,14 @@ export function Header() {
   return <DefaultHeaderContent />;
 }
 
+/* ---------------- DEFAULT HEADER ---------------- */
+
 function DefaultHeaderContent() {
   return (
-    <header className="relative fixed top-0 left-0 right-0 z-50 animate-slide-in-from-top bg-white/80 backdrop-blur-[6px]">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-[6px]">
       <Container>
         <nav className="flex h-12 items-center justify-between md:h-16">
-          <Link href="/" className="flex items-center shrink-0">
+          <Link href="/" className="flex shrink-0 items-center">
             <Image
               src="/assets/hero/logo.png"
               alt={siteConfig.name}
@@ -186,158 +306,161 @@ function DefaultHeaderContent() {
   );
 }
 
-function HamburgerIcon({ open }: { open: boolean }) {
-  return (
-    <div className="flex h-4 w-4 flex-col justify-center gap-0.5" aria-hidden>
-      <span
-        className={cn(
-          "h-0.5 w-full rounded-full bg-zinc-900 transition-all duration-200",
-          open && "translate-y-1 rotate-45"
-        )}
-      />
-      <span
-        className={cn(
-          "h-0.5 w-full rounded-full bg-zinc-900 transition-all duration-200",
-          open && "opacity-0"
-        )}
-      />
-      <span
-        className={cn(
-          "h-0.5 w-full rounded-full bg-zinc-900 transition-all duration-200",
-          open && "-translate-y-1 -rotate-45"
-        )}
-      />
-    </div>
-  );
-}
-
-const APPLY_BUTTON_BASE =
-  "rounded-full border-2 font-medium text-white shadow-[inset_0_4px_14px_white] transition-colors";
-
-const APPLY_BUTTON_SIZES_HERO = "px-3 py-2 text-xs md:px-5 md:py-2.5 md:text-sm";
-
-const MARKETPLACE_THEMES = {
-  sellers: {
-    logo: "/assets/brand_assets/logo_sellers.png",
-    activeBg: "rgba(0, 150, 95, 0.15)",
-    activeText: "#007a4d",
-    applyButton: {
-      desktopClassName: cn(
-        "hidden md:block",
-        APPLY_BUTTON_BASE,
-        APPLY_BUTTON_SIZES_HERO,
-        "hover:opacity-90"
-      ),
-      mobileClassName: cn(
-        "flex-1 min-w-0 text-center",
-        APPLY_BUTTON_BASE,
-        APPLY_BUTTON_SIZES_HERO,
-        "hover:opacity-90"
-      ),
-      style: {
-        borderColor: "00965F/40",
-        backgroundColor: "#00965F",
-      },
-    },
-  },
-  buyers: {
-    logo: "/assets/brand_assets/logo.png",
-    activeBg: "rgba(163, 106, 246, 0.15)",
-    activeText: "#6824BF",
-    applyButton: {
-      desktopClassName: cn(
-        "hidden md:block",
-        APPLY_BUTTON_BASE,
-        "px-3 py-2 text-xs md:px-5 md:py-2.5 md:text-sm",
-        "hover:!bg-[#6d28d9]"
-      ),
-      mobileClassName: cn(
-        "flex-1 min-w-0 text-center",
-        APPLY_BUTTON_BASE,
-        APPLY_BUTTON_SIZES_HERO,
-        "hover:!bg-[#6d28d9]"
-      ),
-      style: {
-        borderColor: "rgba(247, 239, 255, 0.5)",
-        backgroundColor: "#a36af6",
-      },
-    },
-  },
-} as const;
+/* ---------------- MARKETPLACE HEADER ---------------- */
 
 function MarketplaceHeaderContent({
   activePath,
   legalTheme,
 }: {
-  activePath: "/buyers" | "/sellers" | "/value-my-store" | "/deals" | "/invest" | "/terms" | "/privacy";
+  activePath:
+    | "/buyers"
+    | "/sellers"
+    | "/value-my-store"
+    | "/deals"
+    | "/invest"
+    | "/terms"
+    | "/privacy";
   legalTheme?: "buyers" | "sellers" | null;
 }) {
   const pathname = usePathname();
   const { user, loading } = useAuth();
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Detect if running on a subdomain (e.g. invest.khbrokers.com)
+  // Subdomain detection
   const [isSubdomain, setIsSubdomain] = useState(false);
+  const [isInvestSubdomain, setIsInvestSubdomain] = useState(false);
   const [mainDomain, setMainDomain] = useState("");
+
   useEffect(() => {
     const host = window.location.hostname;
-    // Check if on a subdomain like invest.khbrokers.com (not www)
     const parts = host.split(".");
-    const isSub = parts.length >= 3 && parts[0] !== "www";
+
+    const isSub =
+      (host.includes("localhost") && parts.length === 2) ||
+      (parts.length >= 3 && parts[0] !== "www");
+
     setIsSubdomain(isSub);
+
     if (isSub) {
-      // Build main domain URL: e.g. https://khbrokers.com
-      const domain = parts.slice(1).join(".");
+      const sub = parts[0];
+      setIsInvestSubdomain(sub === "invest");
+
+      const domain = host.includes("localhost")
+        ? "localhost:3000"
+        : parts.slice(1).join(".");
+
       setMainDomain(`${window.location.protocol}//${domain}`);
     }
   }, []);
+  useEffect(() => {
+  const url = new URL(window.location.href);
 
-  // When on subdomain, prefix links with main domain so they navigate back
-  const resolveHref = (href: string) => isSubdomain ? `${mainDomain}${href}` : href;
+  let changed = false;
 
-  const redirectAfterAuth = pathname;
-  const signInHref = resolveHref(`${marketplaceCtaConfig.signInHref}?redirect=${encodeURIComponent(redirectAfterAuth)}`);
-  const applyHref = resolveHref(`${marketplaceCtaConfig.applyHref}?redirect=${encodeURIComponent(redirectAfterAuth)}`);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  if (url.searchParams.has("_gl")) {
+    url.searchParams.delete("_gl");
+    changed = true;
+  }
+
+  if (url.searchParams.has("_gcl_au")) {
+    url.searchParams.delete("_gcl_au");
+    changed = true;
+  }
+
+  if (changed) {
+    window.history.replaceState(
+      {},
+      document.title,
+      url.pathname + url.search + url.hash
+    );
+  }
+}, []);
+
+  const resolveHref = (href: string) =>
+    isSubdomain ? `${mainDomain}${href}` : href;
+
+  // Theme resolution
   const themeKey =
     legalTheme === "sellers"
       ? "sellers"
       : legalTheme === "buyers"
-        ? "buyers"
-        : activePath === "/value-my-store"
-          ? "sellers"
-          : activePath === "/deals" || activePath === "/invest" || activePath === "/terms" || activePath === "/privacy"
-            ? "buyers"
-            : activePath.slice(1);
-  const theme = MARKETPLACE_THEMES[themeKey as keyof typeof MARKETPLACE_THEMES];
+      ? "buyers"
+      : activePath === "/value-my-store"
+      ? "sellers"
+      : activePath === "/deals" ||
+        activePath === "/invest" ||
+        activePath === "/terms" ||
+        activePath === "/privacy"
+      ? "buyers"
+      : (activePath.slice(1) as "buyers" | "sellers");
 
+  const theme = MARKETPLACE_THEMES[themeKey];
+
+  // Auth hrefs with redirect
+  const redirectAfterAuth = pathname;
+  const signInHref = resolveHref(
+    `${marketplaceCtaConfig.signInHref}?redirect=${encodeURIComponent(redirectAfterAuth)}`
+  );
+  const applyHref = resolveHref(
+    `${marketplaceCtaConfig.applyHref}?redirect=${encodeURIComponent(redirectAfterAuth)}`
+  );
+
+  // Scroll & resize
   useEffect(() => {
     const checkDesktop = () => setIsDesktop(window.innerWidth >= 768);
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
+
     checkDesktop();
     handleScroll();
+
     window.addEventListener("resize", checkDesktop);
     window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => {
       window.removeEventListener("resize", checkDesktop);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
+  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
 
+  const handleNavClick = (
+  e: React.MouseEvent<HTMLAnchorElement>,
+  href: string
+) => {
+  if ((isInvestSubdomain || isLaunchPage) && href.startsWith("#")) {
+    e.preventDefault();
+    const id = href.replace("#", "");
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }, 50);
+  }
+};
+
+  const isInvestPage = isInvestSubdomain || pathname.startsWith("/invest");
+  const isLaunchPage = pathname.startsWith("/launchvector");
+  const isSpecialPage = isInvestPage || isLaunchPage;
+
+ const handleSpecialScroll = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+  e.preventDefault();
+  document.getElementById("invest-form")?.scrollIntoView({ behavior: "smooth" });
+};
+
   return (
     <header
-      className="relative !fixed top-5 left-0 right-0 z-50 animate-slide-in-from-top z-[10000]"
+      className="fixed top-5 left-0 right-0 z-[10000]"
       style={{ background: "transparent" }}
     >
+      {/* Pill nav bar */}
       <div
         className={cn(
           "relative mx-auto flex h-12 rounded-full items-center justify-between px-2 sm:px-3 md:h-16 md:px-4 lg:px-4 bg-white/70 backdrop-blur-[6px]",
@@ -345,36 +468,80 @@ function MarketplaceHeaderContent({
         )}
         style={{ width: isDesktop && isScrolled ? "65%" : "80%" }}
       >
-        <a href={resolveHref("/")} className="flex shrink-0 items-center">
-          <div className="relative h-7 w-[98px] md:h-10 md:w-[140px]">
-            <Image
-              src={theme.logo}
-              alt={siteConfig.name}
-              fill
-              className="object-contain object-left"
-              sizes="(max-width: 768px) 98px, 140px"
-              priority
-              unoptimized
-/>
-          </div>
-        </a>
+        {/* Logo */}
+        {isSpecialPage ? (
+  // invest + launchvector pages → scroll to #hero
+  <a
+    href="#invest-form"
+    onClick={handleSpecialScroll}
+    className="flex shrink-0 items-center"
+  >
+    <div className="relative h-7 w-[98px] md:h-10 md:w-[140px]">
+      <Image
+        src={theme.logo}
+        alt={siteConfig.name}
+        fill
+        className="object-contain object-left"
+        sizes="(max-width: 768px) 98px, 140px"
+        priority
+        unoptimized
+      />
+    </div>
+  </a>
+) : isSubdomain ? (
+  // existing subdomain behavior (unchanged)
+  <a href={resolveHref("/")} className="flex shrink-0 items-center">
+    <div className="relative h-7 w-[98px] md:h-10 md:w-[140px]">
+      <Image
+        src={theme.logo}
+        alt={siteConfig.name}
+        fill
+        className="object-contain object-left"
+        sizes="(max-width: 768px) 98px, 140px"
+        priority
+        unoptimized
+      />
+    </div>
+  </a>
+) : (
+  // default main domain
+  <Link href="/" className="flex shrink-0 items-center">
+    <div className="relative h-7 w-[98px] md:h-10 md:w-[140px]">
+      <Image
+        src={theme.logo}
+        alt={siteConfig.name}
+        fill
+        className="object-contain object-left"
+        sizes="(max-width: 768px) 98px, 140px"
+        priority
+        unoptimized
+      />
+    </div>
+  </Link>
+)}
+
+        {/* Desktop nav */}
         <nav className="hidden items-center gap-8 md:flex">
-          {marketplaceNavConfig.map((item) => (
-            <a
-              key={item.href}
-              href={resolveHref(item.href)}
-              className={cn(
-                "text-[14px] md:text-[16px] font-medium transition-colors",
-                item.href === activePath
-                  ? "text-zinc-900 font-semibold"
-                  : "text-zinc-900/50 hover:text-zinc-900"
-              )}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+  {(isLaunchPage ? launchNavConfig : isInvestPage ? investNavConfig : marketplaceNavConfig).map((item) => (
+    <a
+      key={item.href}
+      href={resolveHref(item.href)}
+      onClick={(e) => handleNavClick(e, item.href)}
+      className={cn(
+        "text-[14px] md:text-[16px] font-medium transition-colors",
+        item.href === activePath
+          ? "font-semibold text-zinc-900"
+          : "text-zinc-900/50 hover:text-zinc-900"
+      )}
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>
+
+        {/* Right side: auth + hamburger */}
         <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
+          {/* Hamburger — mobile only */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((o) => !o)}
@@ -384,11 +551,13 @@ function MarketplaceHeaderContent({
           >
             <HamburgerIcon open={mobileMenuOpen} />
           </button>
+
+          {/* Desktop auth */}
           {!loading && user ? (
             <div className="hidden md:block">
-              <UserMenu user={user} themeKey={themeKey as "buyers" | "sellers"} />
+              <UserMenu user={user} themeKey={themeKey} />
             </div>
-          ) : (
+          ) : !isInvestPage ? (
             <>
               <a
                 href={signInHref}
@@ -404,7 +573,7 @@ function MarketplaceHeaderContent({
                 {marketplaceCtaConfig.applyLabel}
               </a>
             </>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -417,28 +586,35 @@ function MarketplaceHeaderContent({
             : "pointer-events-none -translate-y-2 opacity-0"
         )}
       >
-        {marketplaceNavConfig.map((item) => (
-          <a
-            key={item.href}
-            href={resolveHref(item.href)}
-            onClick={() => setMobileMenuOpen(false)}
-            className={cn(
-              "rounded-xl px-4 py-3 text-[14px] font-medium transition-colors",
-              item.href !== activePath && "text-zinc-900 hover:bg-zinc-200/60"
-            )}
-            style={
-              item.href === activePath
-                ? { backgroundColor: theme.activeBg, color: theme.activeText }
-                : undefined
-            }
-          >
-            {item.label}
-          </a>
-        ))}
+        {(isLaunchPage ? launchNavConfig : isInvestPage ? investNavConfig : marketplaceNavConfig).map(
+          (item) => (
+            <a
+              key={item.href}
+              href={resolveHref(item.href)}
+              onClick={(e) => {
+                handleNavClick(e, item.href);
+                setMobileMenuOpen(false);
+              }}
+              className={cn(
+                "rounded-xl px-4 py-3 text-[14px] font-medium transition-colors",
+                item.href !== activePath && "text-zinc-900 hover:bg-zinc-200/60"
+              )}
+              style={
+                item.href === activePath
+                  ? { backgroundColor: theme.activeBg, color: theme.activeText }
+                  : undefined
+              }
+            >
+              {item.label}
+            </a>
+          )
+        )}
+
+        {/* Mobile auth */}
         <div className="mt-2 flex flex-row flex-wrap gap-2 border-t border-zinc-200/60 pt-3">
           {!loading && user ? (
-            <UserMenu user={user} themeKey={themeKey as "buyers" | "sellers"} />
-          ) : (
+            <UserMenu user={user} themeKey={themeKey} />
+          ) : !isInvestPage ? (
             <>
               <a
                 href={signInHref}
@@ -447,7 +623,6 @@ function MarketplaceHeaderContent({
               >
                 {marketplaceCtaConfig.signInLabel}
               </a>
-
               <a
                 href={applyHref}
                 onClick={() => setMobileMenuOpen(false)}
@@ -457,10 +632,9 @@ function MarketplaceHeaderContent({
                 {marketplaceCtaConfig.applyLabel}
               </a>
             </>
-          )}
+          ) : null}
         </div>
       </div>
     </header>
   );
 }
-

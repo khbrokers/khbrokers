@@ -37,3 +37,4 @@ next-env.d.ts
 /CLAUDE.md
 /.claude
 /.mcp.json
+.env*.local

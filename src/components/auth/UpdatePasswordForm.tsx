@@ -32,20 +32,60 @@ export function UpdatePasswordForm() {
   const inputClass =
     "w-full rounded-2xl border-0 bg-zinc-100 px-4 py-3.5 text-[15px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#8C52FF]/30 sm:px-5 sm:py-4";
 
-  // Extract tokens from the URL hash fragment on mount
+  // ✅ UPDATED: Extract tokens from both URL hash and query params
   useEffect(() => {
-    const hash = window.location.hash.substring(1);
-    const params = new URLSearchParams(hash);
-    const access_token = params.get("access_token");
-    const refresh_token = params.get("refresh_token");
+    // --- OLD CODE (hash only) ---
+    // const hash = window.location.hash.substring(1);
+    // const params = new URLSearchParams(hash);
+    // const access_token = params.get("access_token");
+    // const refresh_token = params.get("refresh_token");
+    // if (access_token && refresh_token) {
+    //   setTokens({ access_token, refresh_token });
+    //   window.history.replaceState(null, "", window.location.pathname);
+    // } else {
+    //   setExpired(true);
+    // }
 
-    if (access_token && refresh_token) {
-      setTokens({ access_token, refresh_token });
-      // Clean the URL
+    // --- NEW CODE: Try hash first, then query params ---
+
+    // 1. Try hash format (old Supabase magic link: #access_token=...&refresh_token=...)
+    const hash = window.location.hash.substring(1);
+    const hashParams = new URLSearchParams(hash);
+    const hashAccessToken = hashParams.get("access_token");
+    const hashRefreshToken = hashParams.get("refresh_token");
+
+    if (hashAccessToken && hashRefreshToken) {
+      setTokens({ access_token: hashAccessToken, refresh_token: hashRefreshToken });
       window.history.replaceState(null, "", window.location.pathname);
-    } else {
-      setExpired(true);
+      return;
     }
+
+    // 2. Try query param format (new format: ?token_hash=...&type=recovery)
+    const searchParams = new URLSearchParams(window.location.search);
+    const tokenHash = searchParams.get("token_hash");
+    const type = searchParams.get("type");
+
+    if (tokenHash && type === "recovery") {
+      fetch("/api/auth/exchange-token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token_hash: tokenHash, type }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.access_token && data.refresh_token) {
+            setTokens({ access_token: data.access_token, refresh_token: data.refresh_token });
+            window.history.replaceState(null, "", window.location.pathname);
+          } else {
+            setExpired(true);
+          }
+        })
+        .catch(() => setExpired(true));
+      return;
+    }
+
+    // 3. Neither format found — link is expired or invalid
+    setExpired(true);
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {

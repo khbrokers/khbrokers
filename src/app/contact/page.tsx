@@ -1,4 +1,5 @@
-import { Container } from "@/components/ui/Container";
+import {ContactHero} from "@/components/sections/contact/ContactHero";
+import { ContactForm } from "@/components/sections/contact/ContactForm";
 
 export const metadata = {
   title: "Contact Us",
@@ -7,13 +8,9 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="py-24">
-      <Container>
-        <h1 className="text-3xl font-bold">Contact</h1>
-        <p className="mt-4 text-foreground/70">
-          Add contact form or details. Integrate with your CRM/email service.
-        </p>
-      </Container>
+    <main className="min-h-full bg-[#F5EEFD]">
+      <ContactHero />
+      <ContactForm />
     </main>
   );
 }

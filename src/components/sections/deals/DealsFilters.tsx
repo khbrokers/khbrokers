@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FaFilter, FaTimes } from "react-icons/fa";
 import { dealsFiltersConfig } from "@/config/deals.config";
 
@@ -61,14 +61,13 @@ interface DealsFiltersProps {
   onRecentlySoldChange: (value: boolean) => void;
 }
 
+// ── SliderRow (text inputs) ──────────────────────────────────────────────────
 function SliderRow({
   label,
   value,
   min,
   max,
   step,
-  suffix = "",
-  format,
   parseType = "currency",
   onChange,
 }: {
@@ -77,89 +76,186 @@ function SliderRow({
   min: number;
   max: number;
   step: number;
-  suffix?: string;
   format?: (v: number) => string;
   parseType?: "currency" | "years";
   onChange: (v: [number, number]) => void;
 }) {
-  const [inputValue, setInputValue] = useState<string>("");
-  const [isFocused, setIsFocused] = useState(false);
+  const [minInput, setMinInput] = useState<string | null>(null);
+  const [maxInput, setMaxInput] = useState<string | null>(null);
+  const isEditing = useRef(false);
 
-  const displayValue = format
-    ? format(value[1])
-    : suffix
-      ? `${value[1]}${suffix}`
-      : value[1] >= 1_000_000
-        ? `$${(value[1] / 1_000_000).toFixed(1)}M`
-        : value[1] >= 1_000
-          ? `$${(value[1] / 1_000).toFixed(0)}K`
-          : `$${value[1].toLocaleString()}`;
+  useEffect(() => {
+    if (!isEditing.current && value[0] === min && value[1] === max) {
+      setMinInput(null);
+      setMaxInput(null);
+    }
+  }, [value, min, max]);
 
-  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const v = Number(e.target.value);
-    onChange([value[0], v]);
+  const formatWithCommas = (val: string) => {
+  const digits = val.replace(/[^0-9]/g, "");
+    if (!digits) return "";
+    return Number(digits).toLocaleString();
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const next = e.target.value;
-    setInputValue(next);
-    const parsed = parseFilterInput(next, parseType);
-    if (parsed !== null) {
-      const stepped = Math.round(parsed / step) * step;
-      const clamped = Math.min(max, Math.max(min, stepped));
-      onChange([value[0], clamped]);
+ const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  isEditing.current = true;
+  const raw = e.target.value;
+  const formatted = formatWithCommas(raw);
+  setMinInput(formatted);
+  if (formatted === "") {
+    onChange([min, value[1]]);
+    return;
+  }
+  const parsed = parseFilterInput(formatted, parseType);
+  if (parsed !== null) {
+    const stepped = Math.round(parsed / step) * step;
+    const clamped = Math.min(value[1], Math.max(min, stepped));
+    onChange([clamped, value[1]]);
+  }
+};
+
+const handleMaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  isEditing.current = true;
+  const raw = e.target.value;
+  const formatted = formatWithCommas(raw);
+  setMaxInput(formatted);
+  if (formatted === "") {
+    onChange([value[0], max]);
+    return;
+  }
+  const parsed = parseFilterInput(formatted, parseType);
+  if (parsed !== null) {
+    const stepped = Math.round(parsed / step) * step;
+    const clamped = Math.min(max, Math.max(value[0], stepped));
+    onChange([value[0], clamped]);
+  }
+};
+
+  const handleMinBlur = () => {
+    isEditing.current = false;
+    if (minInput === "" || minInput === null) {
+      onChange([min, value[1]]);
+      setMinInput(null);
     }
   };
 
-  const handleInputBlur = () => {
-    setIsFocused(false);
-    setInputValue("");
-  };
-
-  const handleInputFocus = () => {
-    setIsFocused(true);
-    setInputValue(displayValue);
-  };
-
-  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      (e.target as HTMLInputElement).blur();
+  const handleMaxBlur = () => {
+    isEditing.current = false;
+    if (maxInput === "" || maxInput === null) {
+      onChange([value[0], max]);
+      setMaxInput(null);
     }
   };
 
   return (
     <div className="rounded-xl bg-zinc-50/80 border border-zinc-900/10 px-4 py-4">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[12px] font-medium text-zinc-600 sm:text-[13px]">
-          {label}
-        </span>
+      <span className="text-[12px] font-medium text-zinc-600 sm:text-[13px]">
+        {label}
+      </span>
+      <div className="flex items-center gap-3 mt-3">
         <input
           type="text"
           inputMode="numeric"
-          value={isFocused ? inputValue : displayValue}
-          onChange={handleInputChange}
-          onFocus={handleInputFocus}
-          onBlur={handleInputBlur}
-          onKeyDown={handleInputKeyDown}
-          className="w-14 min-w-0 shrink-0 rounded-[10px] border border-zinc-900/10 bg-[#F4F4F4] px-2 py-1.5 text-right text-[12px] font-semibold text-zinc-900 outline-none focus:border-[#a36af6] focus:ring-1 focus:ring-[#a36af6]/30 sm:w-16 sm:text-[13px]"
+          placeholder="$Min"
+          value={minInput ?? ""}
+          onChange={handleMinChange}
+          onBlur={handleMinBlur}
+          onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+          className="w-full rounded-[10px] border border-zinc-900/10 bg-[#F4F4F4] px-3 py-2 text-center text-[13px] font-semibold text-zinc-900 outline-none focus:border-[#a36af6] focus:ring-1 focus:ring-[#a36af6]/30"
+        />
+        <span className="shrink-0 text-zinc-400 font-medium">-</span>
+        <input
+          type="text"
+          inputMode="numeric"
+          placeholder="$Max"
+          value={maxInput ?? ""}
+          onChange={handleMaxChange}
+          onBlur={handleMaxBlur}
+          onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+          className="w-full rounded-[10px] border border-zinc-900/10 bg-[#F4F4F4] px-3 py-2 text-center text-[13px] font-semibold text-zinc-900 outline-none focus:border-[#a36af6] focus:ring-1 focus:ring-[#a36af6]/30"
         />
       </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value[1]}
-        onChange={handleSliderChange}
-        className="deals-slider mt-2 h-[15px] w-full cursor-pointer appearance-none rounded-full"
-        style={{
-          background: `linear-gradient(to right, rgba(163, 106, 246, 0.7) 0%, rgba(163, 106, 246, 0.35) ${((value[1] - min) / (max - min)) * 50}%, rgba(163, 106, 246, 0.7) ${((value[1] - min) / (max - min)) * 100}%, rgba(163, 106, 246, 0.2) ${((value[1] - min) / (max - min)) * 100}%, rgba(163, 106, 246, 0.2) 100%)`,
-        }}
-      />
     </div>
   );
 }
 
+// ── DualSliderRow (two-thumb range) ─────────────────────────────────────────
+function DualSliderRow({
+  label,
+  value,
+  min,
+  max,
+  step,
+  format,
+  onChange,
+}: {
+  label: string;
+  value: [number, number];
+  min: number;
+  max: number;
+  step: number;
+  format: (v: number) => string;
+  onChange: (v: [number, number]) => void;
+}) {
+  const minPercent = ((value[0] - min) / (max - min)) * 100;
+  const maxPercent = ((value[1] - min) / (max - min)) * 100;
+
+  return (
+    <div className="rounded-xl bg-zinc-50/80 border border-zinc-900/10 px-4 py-4">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <span className="text-[12px] font-medium text-zinc-600 sm:text-[13px]">
+          {label}
+        </span>
+        <span className="text-[12px] font-semibold text-zinc-900 sm:text-[13px]">
+          {format(value[0])} — {format(value[1])}
+        </span>
+      </div>
+      <div className="relative h-[15px] w-full">
+        {/* Track background */}
+        <div className="absolute top-1/2 left-0 right-0 h-[4px] -translate-y-1/2 rounded-full bg-[rgba(163,106,246,0.2)]" />
+        {/* Active range */}
+        <div
+          className="absolute top-1/2 h-[4px] -translate-y-1/2 rounded-full"
+          style={{
+            left: `${minPercent}%`,
+            width: `${maxPercent - minPercent}%`,
+            backgroundColor: "rgba(163,106,246,0.7)",
+          }}
+        />
+        {/* Min thumb */}
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value[0]}
+          onChange={(e) => {
+            const v = Math.min(Number(e.target.value), value[1] - step);
+            onChange([v, value[1]]);
+          }}
+          className="deals-slider absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent"
+          style={{ zIndex: value[0] >= value[1] - step ? 5 : 3 }}
+        />
+        {/* Max thumb */}
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value[1]}
+          onChange={(e) => {
+            const v = Math.max(Number(e.target.value), value[0] + step);
+            onChange([value[0], v]);
+          }}
+          className="deals-slider absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent"
+          style={{ zIndex: value[1] <= min + step ? 3 : 4 }}
+        />
+      </div>
+    </div>
+  );
+}
+
+// ── DealsFilters ─────────────────────────────────────────────────────────────
 export function DealsFilters({
   onClose,
   onClearAll,
@@ -176,8 +272,16 @@ export function DealsFilters({
   recentlySold,
   onRecentlySoldChange,
 }: DealsFiltersProps) {
-  const { refineTitle, priceRange: pr, annualProfit: ap, annualRevenue: ar, businessAge: ba, industryLabel, recentlySoldLabel, niches } =
-    dealsFiltersConfig;
+  const {
+    refineTitle,
+    priceRange: pr,
+    annualProfit: ap,
+    annualRevenue: ar,
+    businessAge: ba,
+    industryLabel,
+    recentlySoldLabel,
+    niches,
+  } = dealsFiltersConfig;
 
   const activeCount = countActiveFilters(
     selectedNiches,
@@ -190,6 +294,7 @@ export function DealsFilters({
 
   return (
     <div className="space-y-5 h-fit rounded-[30px] p-2 md:p-3">
+      {/* Header */}
       <div className="flex h-10 items-center gap-2 rounded-xl">
         {onClose && (
           <button
@@ -213,7 +318,9 @@ export function DealsFilters({
               className="flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#a36af6] px-3 text-white transition-colors hover:bg-[#a36af650] hover:text-[#a36af6] [&>svg]:hover:text-[#a36af6]"
             >
               <FaTimes className="h-2 w-2 shrink-0 md:h-3 md:w-3" />
-              <span className="text-[13px] md:text-[14px] font-normal border-l border-white/10 pl-2">{activeCount}</span>
+              <span className="text-[13px] md:text-[14px] font-normal border-l border-white/10 pl-2">
+                {activeCount}
+              </span>
             </button>
           ) : (
             <FaFilter className="h-4 w-4 shrink-0" style={{ color: PRIMARY }} />
@@ -221,6 +328,7 @@ export function DealsFilters({
         </div>
       </div>
 
+      {/* Range filters */}
       <div className="space-y-3">
         <SliderRow
           label={pr.label}
@@ -228,7 +336,13 @@ export function DealsFilters({
           min={pr.min}
           max={pr.max}
           step={pr.step}
-          format={(v) => (v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `$${(v / 1_000).toFixed(0)}K` : `$${v.toLocaleString()}`)}
+          format={(v) =>
+            v >= 1_000_000
+              ? `$${(v / 1_000_000).toFixed(1)}M`
+              : v >= 1_000
+              ? `$${(v / 1_000).toFixed(0)}K`
+              : `$${v.toLocaleString()}`
+          }
           onChange={onPriceRangeChange}
         />
         <SliderRow
@@ -237,7 +351,13 @@ export function DealsFilters({
           min={ap.min}
           max={ap.max}
           step={ap.step}
-          format={(v) => (v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `$${(v / 1_000).toFixed(0)}K` : `$${v.toLocaleString()}`)}
+          format={(v) =>
+            v >= 1_000_000
+              ? `$${(v / 1_000_000).toFixed(1)}M`
+              : v >= 1_000
+              ? `$${(v / 1_000).toFixed(0)}K`
+              : `$${v.toLocaleString()}`
+          }
           onChange={onAnnualProfitChange}
         />
         <SliderRow
@@ -246,27 +366,34 @@ export function DealsFilters({
           min={ar.min}
           max={ar.max}
           step={ar.step}
-          format={(v) => (v >= 1_000_000 ? `$${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `$${(v / 1_000).toFixed(0)}K` : `$${v.toLocaleString()}`)}
+          format={(v) =>
+            v >= 1_000_000
+              ? `$${(v / 1_000_000).toFixed(1)}M`
+              : v >= 1_000
+              ? `$${(v / 1_000).toFixed(0)}K`
+              : `$${v.toLocaleString()}`
+          }
           onChange={onAnnualRevenueChange}
         />
-        <SliderRow
+        <DualSliderRow
           label={ba.label}
           value={businessAge}
           min={ba.min}
           max={ba.max}
           step={ba.step}
           format={(v) => {
-            if (v <= 3) return "3 Months";
-            if (v <= 6) return "6 Months";
-            if (v <= 12) return "1 Year";
-            if (v <= 24) return "2 Years";
-            return "3+ Years";
+            if (v < 12) return `${v} Months`;
+            if (v === 12) return "1 Year";
+            if (v % 12 === 0) return `${v / 12} Years`;
+            const years = Math.floor(v / 12);
+            const months = v % 12;
+            return `${years}y ${months}m`;
           }}
-          parseType="years"
           onChange={onBusinessAgeChange}
         />
       </div>
 
+      {/* Industry / niches */}
       <div className="border border-zinc-900/10 rounded-[10px] p-2 md:p-4 flex flex-col gap-2">
         <h4 className="mb-2 text-[13px] font-medium text-zinc-900 sm:text-[14px]">
           {industryLabel}
@@ -279,11 +406,9 @@ export function DealsFilters({
                 key={niche}
                 type="button"
                 onClick={() => onNicheToggle(niche)}
-                className="rounded-[10px] border border-zinc-900/10 bg-[#F4F4F4] px-3 py-1.5 text-[12px] font-medium transition-colors sm:text-[13px]"
+                className="rounded-[10px] border border-zinc-900/10 px-3 py-1.5 text-[12px] font-medium transition-colors sm:text-[13px]"
                 style={{
-                  backgroundColor: isSelected
-                    ? `${PRIMARY}20`
-                    : "rgba(0,0,0,0.06)",
+                  backgroundColor: isSelected ? `${PRIMARY}20` : "rgba(0,0,0,0.06)",
                   color: isSelected ? PRIMARY : "rgb(39,39,42)",
                 }}
               >
@@ -294,6 +419,7 @@ export function DealsFilters({
         </div>
       </div>
 
+      {/* Recently sold toggle */}
       <div className="flex items-center justify-between rounded-xl border border-zinc-900/10 px-4 py-3">
         <span className="text-[13px] font-medium text-zinc-900">
           {recentlySoldLabel}
@@ -304,15 +430,11 @@ export function DealsFilters({
           aria-checked={recentlySold}
           onClick={() => onRecentlySoldChange(!recentlySold)}
           className="relative h-6 w-11 shrink-0 rounded-[10px] transition-colors"
-          style={{
-            backgroundColor: recentlySold ? PRIMARY : "rgba(0,0,0,0.15)",
-          }}
+          style={{ backgroundColor: recentlySold ? PRIMARY : "rgba(0,0,0,0.15)" }}
         >
           <span
             className="absolute top-1 left-1 h-4 w-4 rounded-[8px] bg-white shadow-sm transition-transform"
-            style={{
-              transform: recentlySold ? "translateX(20px)" : "translateX(0)",
-            }}
+            style={{ transform: recentlySold ? "translateX(20px)" : "translateX(0)" }}
           />
         </button>
       </div>

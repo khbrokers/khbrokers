@@ -125,7 +125,26 @@ export function DealsListing() {
       result = result.filter((d) => !d.recentlySold);
     }
 
-    // Sort
+    // // Sort
+    // switch (sortBy) {
+    //   case "Price: Low to High":
+    //     result.sort((a, b) => a.askingPrice - b.askingPrice);
+    //     break;
+    //   case "Price: High to Low":
+    //     result.sort((a, b) => b.askingPrice - a.askingPrice);
+    //     break;
+    //   case "Revenue":
+    //     result.sort((a, b) => {
+    //       const revA = parseMetricValue(a.metrics.find((m) => m.icon === "revenue")?.value || "0");
+    //       const revB = parseMetricValue(b.metrics.find((m) => m.icon === "revenue")?.value || "0");
+    //       return revB - revA;
+    //     });
+    //     break;
+    //   default:
+    //     // Newest - keep original order
+    //     break;
+    // }
+        // Sort
     switch (sortBy) {
       case "Price: Low to High":
         result.sort((a, b) => a.askingPrice - b.askingPrice);
@@ -143,6 +162,17 @@ export function DealsListing() {
       default:
         // Newest - keep original order
         break;
+    }
+
+    // Recently Sold: always order by sold date, newest first.
+    // Dated deals come first (most recent at top); undated ones fall back to id order.
+    if (recentlySold) {
+      result.sort((a, b) => {
+        if (a.soldDate && b.soldDate) return b.soldDate.localeCompare(a.soldDate);
+        if (a.soldDate) return -1;
+        if (b.soldDate) return 1;
+        return Number(b.id) - Number(a.id);
+      });
     }
 
     return result;

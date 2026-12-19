@@ -24,33 +24,67 @@ export function SignInForm() {
         ? "Email confirmation failed or link expired. Please try signing up again."
         : null;
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !password || isSubmitting) return;
-    setError("");
-    setIsSubmitting(true);
+  // const handleSubmit = async (e: FormEvent) => {
+  //   e.preventDefault();
+  //   if (!email.trim() || !password || isSubmitting) return;
+  //   setError("");
+  //   setIsSubmitting(true);
 
-    try {
-      const res = await fetch("/api/auth/signin", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+  //   try {
+  //     const res = await fetch("/api/auth/signin", {
+  //       method: "POST",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify({ email, password }),
+  //     });
 
-      const data = await res.json();
+  //     const data = await res.json();
 
-      if (!res.ok) {
-        setError(data.error || "Something went wrong");
-        return;
-      }
+  //     if (!res.ok) {
+  //       setError(data.error || "Something went wrong");
+  //       return;
+  //     }
 
-      router.push(redirectTo);
-    } catch {
-      setError("Network error. Please try again.");
-    } finally {
-      setIsSubmitting(false);
+  //     router.push(redirectTo);
+  //   } catch {
+  //     setError("Network error. Please try again.");
+  //   } finally {
+  //     setIsSubmitting(false);
+  //   }
+  // };
+const handleSubmit = async (e: FormEvent) => {
+  e.preventDefault();
+  if (!email.trim() || !password || isSubmitting) return;
+  setError("");
+  setIsSubmitting(true);
+
+  try {
+    const res = await fetch("/api/auth/signin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+
+    const data = await res.json();
+
+    // ✅ Auto redirect to confirm email page if not verified
+    if (res.status === 403 && data.code === "EMAIL_NOT_CONFIRMED") {
+      router.push(data.redirectTo);
+      return;
     }
-  };
+
+    if (!res.ok) {
+      setError(data.error || "Something went wrong");
+      return;
+    }
+
+    router.push(redirectTo);
+  } catch {
+    setError("Network error. Please try again.");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   return (
     <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-white px-4 py-8 sm:px-6 sm:py-12 md:px-12 lg:w-1/2 lg:px-16 max-lg:bg-[url('/assets/signin/signin.png')] max-lg:bg-cover max-lg:bg-center">

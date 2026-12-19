@@ -10,7 +10,7 @@ export function LaunchvectorHero() {
     launchvectorHeroConfig;
 
   return (
-    <section className="relative overflow-hidden bg-[#F5EEFD] pb-0">
+    <section className="relative overflow-hidden bg-[#F5EEFD] pb-0" id="invest-form">
       {/* Hero top area with gradient background */}
       <div className="relative mx-[8px] overflow-hidden rounded-[30px] sm:mx-[13px]">
         {/* Background layers */}
