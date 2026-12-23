@@ -165,88 +165,171 @@ export interface Deal {
 }
 
 export const mockDeals: Deal[] = [
-  {
-      id: "119",
+    {
+      id: "121",
       platform: "Shopify",
-      niche: "Home & Garden",
-      title: "A Design-Led Home & Lifestyle Brand Bringing Affordable Interior Styling to International Consumers",
-      coverImage: "/assets/deals/card119.jpg",
-      description: "An 8 Month Old Rapid Scaling Automated Store | Total Revenue $245K | Net Profit Exceeds $51K | High Net Margins With Consistent Growth",
+      niche: "Sports",
+      title: "A Seven-Figure Sports Memorabilia Brand Built Around the Passion of Global Sports Fans",
+      coverImage: "/assets/deals/card121.jpg",
+      description: "A 3+ Year Old Proven Custom Sports Store | TTM Revenue Exceeds $1.4M  | Scaling Net Profit Of $151K | Ready For Product & Market Expansion ",
       verified: true,
       metrics: [
-        { label: "TTM Revenue", value: "$245,338", icon: "revenue"},
-        { label: "TTM Profit", value: "$51,132", icon: "profit" },
-        { label: "Monthly Profit", value: "$6,391", icon: "monthly"},
-        { label: "Site Age", value: "8 Months", icon: "age"},
-        { label: "Asking Price", value: "$54,999", icon: "asking" },
-        { label: "Profit Multiple", value: "1.1x", icon: "multiple" }
+        { label: "TTM Revenue", value: "$1,393,289", icon: "revenue"},
+        { label: "TTM Profit", value: "$151,515", icon: "profit" },
+        { label: "Monthly Profit", value: "$12,626", icon: "monthly"},
+        { label: "Site Age", value: "3+ Year", icon: "age"},
+        { label: "Asking Price", value: "$129,999", icon: "asking" },
+        { label: "Profit Multiple", value: "0.9x", icon: "multiple" }
       ],
-      askingPrice: 54999,
+      askingPrice: 129999,
       speakHref: "#book-a-call",
-      viewHref: "/deals/119",
+      viewHref: "/deals/121",
       businessOverview: {
         content:
-          "From statement lighting and contemporary interiors to seasonal decorations and thoughtful gifts, this home décor business brings together design-led products at accessible price points. Having initially launched in Australia and New Zealand, the operation has expanded into nine international markets, each supported by localised storefronts, currencies and advertising infrastructure. Across the latest eight-month reporting period, the business generated approximately $245K in revenue and $51K in profit, achieving a 21% profit margin. Particularly attractive from an investment perspective is the operational efficiency behind these results, with approximately five hours of weekly owner involvement, a network of 12 suppliers and no capital tied up in physical inventory.",
+          "Every sporting team represents a distinct audience with its own history, identity and memorable moments, creating an unusually expandable product model within the sports memorabilia and gifting market. Specialising in premium slate coasters that capture iconic sporting moments, the business has generated approximately $1.39M in revenue and $151K in profit over the previous twelve months, alongside a database of more than 38,500 customer contacts. Having successfully expanded from Australian sports into English football and American football, the brand has demonstrated its ability to adapt the same commercial concept across different sporting cultures. The recent introduction of domestic US fulfilment adds another dimension to the acquisition, creating opportunities to improve shipping economics, strengthen margins and increase penetration within the American sports market.",
         hasMore: true,
       },
       whyBuilt: {
         content:
-          "The founders saw an opportunity between the convenience of mass-market online shopping and the carefully curated experience offered by boutique interior retailers. While larger marketplaces provided extensive product choice, smaller design-led stores often came with considerably higher prices. The business was created to occupy the space between them, offering distinctive lighting, decorative accessories and lifestyle products that make transforming a living space more affordable. A consistent aesthetic centred around warmth, atmosphere and modern living shaped the catalogue, giving the store a recognisable identity as new collections were introduced. International expansion was also central to the original vision, establishing a retail model capable of reaching customers across different countries without losing its design-focused positioning.",
+          "The original idea was to create something more meaningful than conventional sports merchandise. Established in September 2023, the business set out to preserve memorable sporting moments through products that supporters could appreciate and use in their everyday lives. Premium slate coasters became the chosen format, combining collectability, practicality and sentimental appeal at an accessible price point. The concept also introduced a second audience beyond sports enthusiasts themselves: friends, partners and family members searching for distinctive gifts. Starting with Australian AFL collections before progressing into NRL, English football and the NFL, the business demonstrated that its appeal was not confined to one sport or geographical market. Each additional team or league presents an opportunity to reach an entirely new community of supporters.",
         hasMore: false,
       },
       revenueModel: {
         content:
-          "Google Ads and Google Shopping are currently the sole paid acquisition channels, connecting the catalogue with consumers actively searching for lighting, furnishings and decorative products. Individual product feeds are configured across nine markets, allowing advertising investment to be allocated according to regional performance and profitability. The business also benefits from established email, SMS and iMessage marketing infrastructure, supported by a database of nearly 5,000 customer contacts. Home décor provides interesting commercial flexibility because demand can be developed around different rooms, interior styles, seasonal occasions and gifting. Introducing complementary collections, increasing investment behind successful products and strengthening customer re-engagement could generate additional revenue without a proportionate increase in operational overhead.",
+          "The business generates revenue through direct-to-consumer sales, with Facebook and Instagram advertising connecting team-specific collections with passionate sporting audiences. Unlike conventional retailers that must continually discover unrelated products, the existing concept can be extended across new teams, historic moments and sporting competitions. The commercial calendar also provides numerous opportunities throughout the year, from championship finals and major sporting milestones to Father's Day, Christmas and birthdays. With freelance research and design capabilities already established, expanding into additional leagues does not require an internal product development department. Greater inventory availability across bestselling teams, improved domestic US shipping economics, multi-set bundles and complementary collectibles could collectively strengthen both revenue and profitability. Google Shopping, influencer partnerships and more developed email marketing offer further opportunities to diversify acquisition.",
         hasMore: true,
       },
       whySelling: {
         content:
-          "The founders are moving towards a new venture outside of eCommerce while simultaneously developing a separate branded business. Both projects require dedicated attention, prompting the decision to sell this operation rather than continue managing it as a secondary investment. For an incoming owner, one of the more compelling aspects of the acquisition is the international infrastructure already in place. Entering nine markets independently would ordinarily involve considerable work across localisation, advertising, supplier coordination and customer support, all of which have already been addressed within the existing operation. The next owner can instead concentrate on expanding successful collections, increasing advertising investment across profitable regions and developing the business into a more comprehensive international home décor destination.",
+          "Having taken the business from its Australian origins into an international sports gifting operation, the founder is now pursuing a different business model that requires their full attention. The sale comes at an interesting stage in the company's development, particularly with the American market recently established and domestic US distribution now operational. An incoming owner would inherit fully prepaid inventory, established manufacturing relationships, integrated fulfilment facilities, freelance research and design capabilities, and a substantial customer database. The most compelling aspect of the acquisition is the number of sporting audiences the business has yet to reach. Completing the NFL collection, introducing additional major leagues and extending beyond slate coasters could transform an already profitable operation into a considerably broader international sports memorabilia and gifting brand.",
         hasMore: true,
       },
       howOperatesColumns: {
         marketingEngine: {
           title: "Marketing Engine",
-          subtitle: "Search-Driven Home Décor Retail & Automated International Operations",
-          intro: "Managing nine international markets requires approximately five hours of owner involvement per week, largely due to the software integrations and delegated responsibilities already in place. Google Ads and Google Shopping connect the product catalogue with consumers actively searching for lighting, decorative accessories and interior furnishings. Each market operates with its own localised product feed and currency, allowing advertising budgets to be allocated according to regional demand and profitability.",
+          subtitle: "Fan-Driven Customer Acquisition & Repeatable Collection Development",
+          intro: "The business turns sporting history into commercial opportunities by developing team-specific collections and marketing them directly to passionate supporter communities. Meta advertising drives the majority of sales, with UGC content, sporting nostalgia and gifting occasions providing a diverse range of creative angles. Product development follows an established process, with freelance researchers identifying memorable sporting moments and designers transforming them into finished collections ready for manufacturing.",
           bullets: [
-            "Google Ads and Shopping form the established paid acquisition channels",
-            "Simprosys automatically synchronises product feeds across nine markets",
-            "Klaviyo and Zobi manage email, SMS and iMessage marketing",
-            "Customer support is delegated to a VA through Help Scout",
-            "Financial administration and supplier coordination are handled by a separate team member"
+            "Facebook and Instagram drive targeted customer acquisition",
+            "Freelance researchers and designers support new collection development",
+            "Klaviyo email marketing is managed by an external specialist",
+            "A trained VA oversees customer support and warehouse communication",
+            "Owner responsibilities centre on advertising, stock forecasting and commercial strategy"
           ],
           quote:
-            "With much of the daily operation already automated or delegated, an incoming owner can prioritise developing new collections, increasing profitable advertising spend and strengthening customer retention across existing markets.",
+            "Each new sporting team or competition represents a potential revenue opportunity, allowing an incoming owner to continually broaden the addressable audience without fundamentally changing the operating model.",
         },
         fulfilmentSupplyChain: {
           title: "Fulfilment & Supply Chain",
-          subtitle: "Diversified Supplier Network & Inventory-Free International Distribution",
-          intro: "Rather than depending on a single supplier, the business has access to a network of 12 vetted suppliers in China through a centralised sourcing and fulfilment platform. This allows product costs, availability, quality and delivery performance to be compared while providing alternative sourcing options during periods of increased demand. Shopify orders automatically synchronise with the fulfilment platform, where the selected supplier manages preparation, quality control, packaging and customer dispatch.",
+          subtitle: "Prepaid Inventory & International Distribution Infrastructure",
+          intro: "The business operates through a dual-warehouse distribution model, with bulk manufacturing in China and established fulfilment facilities in both China and Utah. The recently introduced US warehouse provides an opportunity to improve domestic delivery times, reduce shipping expenditure and strengthen margins on multi-set purchases. As of 19 December 2026, the business holds 4,865 fully prepaid slate coaster sets, representing approximately $14,243 in inventory cost and $218,925 in potential retail value.",
           bullets: [
-            "No physical inventory is currently owned or prepaid",
-            "Access to 12 vetted suppliers through a centralised dashboard",
-            "Order processing typically takes 1–3 working days",
-            "Shipping generally takes a further 7–11 working days",
-            "Shipment tracking automatically synchronises back into Shopify"
+            "Existing inventory is fully prepaid with no outstanding supplier balance",
+            "Two Shopify-integrated fulfilment facilities across China and the US",
+            "Manufacturing, packaging and physical dispatch are outsourced",
+            "Inventory replenishment is managed according to team-specific demand",
+            "Domestic US distribution supports improved shipping economics and bundle profitability"
           ],
           quote:
-            "The flexibility of the supplier network is particularly valuable within home décor, where seasonal collections and changing interior trends can be introduced without committing capital to stock or becoming dependent on a single fulfilment partner.",
+            "The existing distribution network gives a buyer an established platform for American market expansion, while stronger inventory forecasting across bestselling teams could help capture previously missed sales and improve profitability during major sporting and gifting occasions.",
         },
       },
       keyFinancialMetrics: [ 
-        { month: "Apr 2026", revenue: "$18,777", expenses: "$14,360", netProfit: "$4,417" },
-        { month: "May 2026", revenue: "$31,033", expenses: "$28,809", netProfit: "$2,224" },
-        { month: "Jun 2026", revenue: "$16,373", expenses: "$14,737", netProfit: "$1,636" },
-        { month: "Jul 2026", revenue: "$17,192", expenses: "$14,513", netProfit: "$2,679" },
-        { month: "Aug 2026", revenue: "$25,421", expenses: "$18,938", netProfit: "$6,483" },
-        { month: "Sep 2026", revenue: "$25,101", expenses: "$21,278", netProfit: "$3,823" },
-        { month: "Oct 2026", revenue: "$27,041", expenses: "$18,879", netProfit: "$8,162" },
-        { month: "Nov 2026", revenue: "$84,400", expenses: "$62,692", netProfit: "$21,708" }
+        { month: "Dec 2025", revenue: "$114,490", expenses: "$90,155", netProfit: "$24,335" },
+        { month: "Jan 2026", revenue: "$25,768", expenses: "$21,619", netProfit: "$4,149" },
+        { month: "Feb 2026", revenue: "$39,976", expenses: "$33,917", netProfit: "$6,059" },
+        { month: "Mar 2026", revenue: "$29,261", expenses: "$31,348", netProfit: "-$2,087" },
+        { month: "Apr 2026", revenue: "$44,202", expenses: "$33,774", netProfit: "$10,428" },
+        { month: "May 2026", revenue: "$82,308", expenses: "$59,282", netProfit: "$23,026" },
+        { month: "Jun 2026", revenue: "$115,190", expenses: "$86,159", netProfit: "$29,031" },
+        { month: "Jul 2026", revenue: "$20,081", expenses: "$18,515", netProfit: "$1,566" },
+        { month: "Aug 2026", revenue: "$54,722", expenses: "$43,913", netProfit: "$10,809" },
+        { month: "Sep 2026", revenue: "$111,462", expenses: "$99,331", netProfit: "$12,131" },
+        { month: "Oct 2026", revenue: "$169,365", expenses: "$161,647", netProfit: "$7,718" },
+        { month: "Nov 2026", revenue: "$586,464", expenses: "$562,114", netProfit: "$24,350" }
       ],         
-      downloadfile: "/assets/deals/119PL-Nov-CM.xlsx",
-      heroTitle: "A Design-Led Home & Lifestyle Brand Bringing Affordable Interior Styling to International Consumers",
-      heroSubtitle: "Curated Lighting, Decorative Accessories and Contemporary Home Essentials Supported by Established Acquisition & Outsourced Operations.",
+      downloadfile: "/assets/deals/121PL-Nov-GDL.xlsx",
+      heroTitle: "A Seven-Figure Sports Memorabilia Brand Built Around the Passion of Global Sports Fans",
+      heroSubtitle: "Combining Iconic Sporting Moments, Premium Collectibles & Emotionally Driven Gifting Across Multiple International Markets.",
+    },
+    {
+      id: "120",
+      platform: "Shopify",
+      niche: "Design & Style",
+      title: "A Specialist Women's Footwear Business Capitalising on Demand for Contemporary Heels & Occasionwear",
+      coverImage: "/assets/deals/card120.jpg",
+      description: "A Young & Scaling Store Running In The U.S Market | Lifetime Revenue $70k | Lifetime Net Profit $14K | Perfect For First Time Buyers",
+      verified: true,
+      metrics: [
+        { label: "TTM Revenue", value: "$70,067", icon: "revenue"},
+        { label: "TTM Profit", value: "$14,346", icon: "profit" },
+        { label: "Monthly Profit", value: "$3,586", icon: "monthly"},
+        { label: "Site Age", value: "4 Months", icon: "age"},
+        { label: "Asking Price", value: "$9,999", icon: "asking" },
+        { label: "Profit Multiple", value: "0.7x", icon: "multiple" }
+      ],
+      askingPrice: 9999,
+      speakHref: "#book-a-call",
+      viewHref: "/deals/120",
+      businessOverview: {
+        content:
+          "This business occupies a specialised position within the US women's footwear market, offering contemporary heels, sandals and boots that combine premium aesthetics with accessible pricing. Across the latest four-month reporting period, the store generated approximately $70K in revenue and $14.3K in profit, achieving a 20% profit margin and establishing a customer database of more than 1,090 contacts. Its competitive advantage lies in a research-led approach to product selection, targeting footwear styles with demonstrated search demand rather than relying on speculative fashion trends. With Google advertising managed externally, organic search infrastructure already established and no capital committed to inventory, the business offers a lean acquisition opportunity with considerable scope to develop into a more widely recognised American footwear brand.",
+        hasMore: true,
+      },
+      whyBuilt: {
+        content:
+          "The concept was born from an existing women's fashion operation, where a small selection of heels and sandals consistently outperformed other products through Google Shopping. Recognising the potential to build a dedicated business around this demand, the founders conducted extensive market research, analysing more than 1,300 relevant keywords and 5,700 footwear products across 13 established US retailers. Their findings pointed towards an opportunity for sophisticated, premium-looking footwear within an accessible 70–100 price range. Rather than competing as another general fashion retailer, the business was deliberately positioned around a specialist footwear catalogue, supported by comprehensive sizing, free US shipping and responsive customer service. This focused approach allowed the founders to enter the market with a clear understanding of the products consumers were already searching for.",
+        hasMore: false,
+      },
+      revenueModel: {
+        content:
+          "The business captures existing purchasing intent through Google Search and Shopping campaigns, complemented by SEO-optimised product pages, collections and educational content. With advertising managed by an external media buyer, the acquisition process is already supported by specialist expertise. One of the more interesting commercial opportunities is the breadth of occasions around which footwear can be marketed, from everyday styling and professional wear to weddings, holidays and seasonal events. Dedicated bridal collections, complementary handbags and accessories could increase transaction values while encouraging additional purchases. Beyond search-driven acquisition, platforms such as Meta, Pinterest and TikTok offer considerable scope to introduce the catalogue to visually engaged fashion audiences. Strengthening email and SMS marketing could provide a further revenue stream through new collection launches, personalised recommendations and repeat-customer promotions.",
+        hasMore: true,
+      },
+      whySelling: {
+        content:
+          "The owners are moving away from managing a portfolio of independent eCommerce stores in favour of concentrating their capital and attention on a single brand built around proprietary product development. Although this footwear business has been one of their more successful recent launches, it receives only a fraction of their available management resources. For an incoming owner, the acquisition presents an opportunity to enter a specialised fashion category with established supplier relationships, historical advertising data, an optimised storefront and a functioning acquisition strategy. The next stage is about taking the business beyond its predominantly Google-led beginnings, developing a stronger brand presence across social commerce, expanding into occasion-specific footwear collections and increasing the value generated from each customer, while retaining the operational advantages of its inventory-free structure.",
+        hasMore: true,
+      },
+      howOperatesColumns: {
+        marketingEngine: {
+          title: "Marketing Engine",
+          subtitle: "Search-Led Footwear Acquisition & Seasonal Collection Development",
+          intro: "The business captures customers at the point of active purchase intent, using Google Shopping and Search campaigns to connect specific footwear styles with consumers already looking for them. An external media buyer oversees campaign management, bidding and optimisation, removing the need for the owner to possess specialist advertising expertise. With the core acquisition infrastructure established, ongoing management requires only a few hours each week, primarily covering product selection, performance reviews and customer experience.",
+          bullets: [
+            "Google Shopping and Search drive the majority of customer acquisition",
+            "An external media buyer manages advertising performance and optimisation",
+            "SEO-optimised product pages, collections and blog content generate organic traffic",
+            "An established Pinterest profile provides a foundation for social commerce expansion",
+            "New footwear collections can be introduced around seasonal trends and occasions"
+          ],
+          quote:
+            "The existing operation gives an acquirer a commercially validated starting point, with the opportunity to build additional revenue through visual advertising platforms, occasion-specific collections and stronger customer retention.",
+        },
+        fulfilmentSupplyChain: {
+          title: "Fulfilment & Supply Chain",
+          subtitle: "Flexible Footwear Sourcing & Capital-Efficient Distribution",
+          intro: "Established footwear suppliers provide access to a broad selection of heels, sandals and boots without requiring the business to purchase merchandise in advance. Products are sourced against confirmed customer orders, allowing the catalogue to evolve alongside fashion trends without accumulating unsold stock. Suppliers manage the entire physical order process, from picking and packaging through to customer delivery, while shipment tracking is automatically synchronised with Shopify.",
+          bullets: [
+            "No physical inventory is currently owned or prepaid",
+            "Established suppliers provide access to an extensive footwear catalogue",
+            "Product preparation, packaging and shipping are fully outsourced",
+            "Free US shipping and complimentary size exchanges support the customer experience",
+            "Domestic US warehousing could be introduced for proven bestselling products"
+          ],
+          quote:
+            "The absence of upfront inventory commitments gives a new owner greater flexibility to test collections, explore emerging footwear trends and allocate capital towards profitable customer acquisition rather than physical stock.",
+        },
+      },
+      keyFinancialMetrics: [ 
+        { month: "Aug 2026", revenue: "$3,988", expenses: "$3,679", netProfit: "$309" },
+        { month: "Sep 2026", revenue: "$27,634", expenses: "$20,979", netProfit: "$6,655" },
+        { month: "Oct 2026", revenue: "$30,253", expenses: "$24,947", netProfit: "$5,306" },
+        { month: "Nov 2026", revenue: "$8,192", expenses: "$6,116", netProfit: "$2,076" }
+      ],         
+      downloadfile: "/assets/deals/120PL-Nov-Me.xlsx",
+      heroTitle: "A Specialist Women's Footwear Business Capitalising on Demand for Contemporary Heels & Occasionwear",
+      heroSubtitle: "Built Around Research-Led Product Selection, Established Google Advertising & an Expandable Footwear Catalogue.",
     },
    {
       id: "118",
@@ -1202,6 +1285,8 @@ export const mockDeals: Deal[] = [
     },
      {
       id: "105",
+      recentlySold: true,
+      soldDate: "2026-12-23",
       platform: "Shopify",
       niche: "Design & Style",
       title: "A Trend-Responsive Fashion Business with an Asset-Light Operating Structure",
